@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<script>
+    const spookyAdjectives = [
+  "spooky",
+  "eerie",
+  "creepy",
+  "ghoulish",
+  "haunting",
+  "sinister",
+  "macabre",
+  "chilling",
+  "ghostly",
+  "shadowy",
+  "gruesome",
+  "wicked",
+  "frightening",
+  "mysterious",
+  "bloodcurdling",
+  "terrifying",
+  "cackling",
+  "dreadful",
+  "enchanted",
+  "bewitched",
+  "bizarre",
+  "hair-raising",
+  "nightmarish",
+  "uncanny",
+  "dark",
+  "spidery",
+  "phantom",
+  "eldritch",
+  "grimy",
+  "twisted",
+  "shuddering",
+  "apparitional",
+  "cryptic",
+  "cursed",
+  "vengeful",
+  "phantasmal",
+  "ominous",
+  "spectral",
+  "fanged",
+  "wretched",
+  "scream-inducing",
+  "bewitching",
+  "gravitating",
+  "veiled",
+  "frightful",
+  "gloomy",
+  "diabolical",
+  "mysterious",
+  "bloodthirsty",
+  "cackling",
+  "dismal",
+  "spellbound",
+  "phobic",
+  "witchy",
+  "banshee-like",
+  "ominous",
+  "cursed",
+  "grizzly",
+  "shadowy",
+  "unholy",
+  "eerie",
+  "fractured",
+  "spectral",
+  "menacing",
+  "sombre",
+  "chthonic",
+  "dread-filled",
+  "nightmarish",
+  "sinister",
+  "jarring",
+  "forsaken",
+  "wailing",
+  "tattered",
+  "dreadful",
+  "gloom-ridden",
+  "creep-tastic",
+  "phantom-like",
+  "wickedly",
+  "ethereal",
+  "macabre",
+  "darkened",
+  "grisly",
+  "nightmarish",
+  "shrieking",
+  "bloodcurdling",
+  "shocking",
+  "mournful",
+  "grim",
+  "lovecraftian",
+  "frantic",
+  "diabolical",
+  "wraith-like",
+  "unsettling",
+  "harrowing"
+];
+    
+ const spookyMons = [
+  "Vampire",
+  "Werewolf",
+  "Zombie",
+  "Ghost",
+  "Mummy",
+  "Witch",
+  "Skeleton",
+  "Ghoul",
+  "Frankenstein's Monster",
+  "Banshee",
+  "Bat",
+  "Griffin",
+  "Demon",
+  "Goblin",
+  "Scarecrow",
+  "Pumpkinhead",
+  "Reaper",
+  "Chupacabra",
+  "Headless Horseman",
+  "Leprechaun",
+  "Sirens",
+  "Wendigo",
+  "Yeti",
+  "Mermaid",
+  "Hydra",
+  "Vampire Bat",
+  "Hobgoblin",
+  "Nymph",
+  "Bugbear",
+  "Fairy",
+  "Sprite",
+  "Phantom",
+  "Kitsune",
+  "Ogre",
+  "Killer Clown",
+  "Sandman",
+  "Manticore",
+  "Dullahan",
+  "Troll",
+  "Gorgon",
+  "Basilisk",
+  "Necromancer",
+  "Lich",
+  "Minotaur",
+  "Succubus",
+  "Incubus",
+  "Zora",
+  "Chimera",
+  "Golem",
+  "Selkie",
+  "Sasquatch",
+  "Ghost Dog",
+  "Mokele-Mbembe",
+  "Wendigo",
+  "Djinn",
+  "Kraken",
+  "Sphinx",
+  "Kappa",
+  "Vampire Lord",
+  "Lamia",
+  "Skinwalker",
+  "Jinn",
+  "Fomorian",
+  "Grendel",
+  "Shapeshifter",
+  "Manticore",
+  "Will-o'-the-Wisp",
+  "Gorgon",
+  "Kitsune",
+  "Mummy Lord",
+  "Phantom Cat",
+  "Dark Elf",
+  "Gargoyle",
+  "Giant Spider",
+  "Zombie Horde",
+  "Fae",
+  "Banshee Wail",
+  "Hellhound",
+  "Vampire Hunter",
+  "Rusalka",
+  "Beastman"
+];
+
+    String.prototype.hashCode = function() {
+        var hash = 0, i, chr;
+        for (i = 0; i < this.length; i++) {
+            chr = this.charCodeAt(i);
+            hash = ((hash << 5) - hash) + chr;
+            hash |= 0; // Convert to 32bit integer
+        }
+        return hash;
+    };
+
+    function generateName(name) {
+        let spookyName = name + " the ";
+
+        const adjIndex = Math.abs(name.hashCode()) % spookyAdjectives.length;
+        spookyName += spookyAdjectives[adjIndex] + " ";
+
+        const monIndex = Math.abs(name.hashCode()) % spookyMons.length;
+        spookyName += spookyMons[monIndex];
+
+        return spookyName;
+    }
+
+    function displaySpookyName(event) {
+        event.preventDefault(); // Prevent form submission refresh
+        const name = document.getElementById('nameForm').value;
+        const result = generateName(name);
+
+        document.getElementById('out').innerText = result; // Display result
+    }
+</script>
+
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spooky Name Gen</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+</head>
+<body>
+
+
+
+    <div>
+        <form name="spookyForm" onsubmit="displaySpookyName(event)">
+            <h3>Input the following info to get your spooky name</h3>
+            <p>Name<br /><input type="text" id="nameForm" placeholder="Name" /></p>
+            <p>Birthday<br /><input type="date" id="birthdayForm" /></p>
+            <p>Favorite Color</p>
+                <select id="colorSelection" name="colors">
+                    <option value="red">Red</option>
+                    <option value="orange">Orange</option>
+                    <option value="yellow">Yellow</option>
+                    <option value="green">Green</option>
+                    <option value="blue">Blue</option>
+                    <option value="purple">Purple</option>
+                    <option value="pink">Pink</option>
+                </select>
+            <br><input name="Submit" type="submit" value="Submit"/>
+        </form>
+    </div>
+
+    <p>Your spooky name is: <span id="out"></span></p>
+
+</body>
+</html>
